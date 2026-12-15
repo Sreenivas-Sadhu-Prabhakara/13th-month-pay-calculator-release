@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'">
+  <title>13th-month pay calculator and release register · Open MSME</title>
+  <meta name="description" content="Work out each employee's 13th-month pay under PD 851 from basic-pay records, pro-rate mid-year joiners and leavers, and print the payout register and the DOLE report of compliance. Free, runs in your browser.">
+  <meta name="color-scheme" content="light dark">
+  <meta property="og:title" content="13th-month pay calculator and release register · Open MSME">
+  <meta property="og:description" content="Pro-rate the 13th month for joiners and leavers, net off advances, flag the tax-exempt ceiling, and print the payout register and DOLE compliance report.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/accent.css">
+  <link rel="stylesheet" href="assets/tool.css">
+  <script src="assets/theme-init.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">
+        <span class="dot"></span><b>Open MSME</b><span class="tag">13th month</span>
+      </a>
+      <span class="sp"></span>
+      <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+      <button class="themer" data-themer type="button">Theme</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div class="eyebrow">HR &amp; payroll · Philippines</div>
+        <h1>13th-month pay, pro-rated and ready to release</h1>
+        <p class="lede">Enter each employee's basic pay and their hire or separation date. The tool pro-rates the 13th month, nets off any mid-year advance, flags the tax-exempt ceiling, and prints the payout register and the DOLE report of compliance.</p>
+        <div class="who">
+          <span class="pill">PH MSME owners &amp; HR staff</span>
+          <span class="pill reg">PD 851 · DOLE report of compliance</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <div class="note"><strong>Presidential Decree No. 851</strong> and its revised implementing guidelines are the basis for everything here. The deadline, the tax-exempt ceiling and the qualifying service are shown as editable fields under <a href="#rules-card">Rules, ceilings and dates</a> — <strong>verify each one against the current circular</strong> before you release the money.</div>
+
+      <section class="card block" id="run-card" aria-labelledby="run-h">
+        <h2 id="run-h">1. The payout</h2>
+        <div class="row3">
+          <div class="field">
+            <label for="year">Calendar year <span class="hint">the year being paid for</span></label>
+            <input type="number" id="year" min="1900" max="2200" step="1" inputmode="numeric" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="asof">Today <span class="hint">for the countdown</span></label>
+            <input type="date" id="asof" autocomplete="off">
+          </div>
+          <div class="field">
+            <label>Deadline <span class="hint">editable under Rules</span></label>
+            <p class="fine big" id="countdown">—</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="card block" id="emps-card" aria-labelledby="emps-h">
+        <h2 id="emps-h">2. Employees</h2>
+        <p class="fine">Monthly basic pay and the two dates are enough for most staff. If payroll already has the exact basic pay earned for the year — a mid-year raise, a daily-paid worker — put it in <strong>Total basic pay earned</strong> and it is used instead of the dates.</p>
+        <div id="emps"></div>
+        <div class="btnrow">
+          <button class="btn primary" id="add" type="button">Add employee</button>
+          <button class="btn ghost" id="example" type="button">Load example staff</button>
+        </div>
+        <p class="fine" id="msg" role="status"></p>
+      </section>
+
+      <section class="card block" aria-labelledby="reg-h">
+        <h2 id="reg-h">3. Payout register — <span id="reg-year">the year</span></h2>
+        <div class="errors" id="paused" hidden>Results are paused: fix the entries listed under Rules, ceilings and dates.</div>
+        <div class="result-primary">
+          <div class="k">Still to release</div>
+          <div class="v" id="net-main">—</div>
+          <div class="sub" id="net-sub">—</div>
+        </div>
+        <div class="tablewrap" tabindex="0" role="region" aria-labelledby="reg-h">
+          <table class="breakdown wide" id="register">
+            <thead><tr><th>Employee</th><th class="num">Months credited</th><th class="num">Basic pay earned</th><th class="num">13th month due</th><th class="num">Already released</th><th class="num">Net to release</th><th class="num">Taxable excess</th><th>Status</th></tr></thead>
+            <tbody></tbody>
+            <tfoot></tfoot>
+          </table>
+        </div>
+        <div class="btnrow">
+          <button class="btn ghost" id="csv" type="button">Download the register as CSV</button>
+          <button class="btn ghost" id="print" type="button">Print / Save PDF</button>
+        </div>
+      </section>
+
+      <section class="card block" id="work-card" aria-labelledby="work-h">
+        <h2 id="work-h">The working, employee by employee</h2>
+        <p class="fine">Every step between the basic-pay record and the amount due, so a figure can be checked or questioned.</p>
+        <div id="working"></div>
+      </section>
+
+      <section class="card block" id="dole-card" aria-labelledby="dole-h">
+        <h2 id="dole-h">4. DOLE report of compliance</h2>
+        <p class="fine">The establishment details go in once and stay in this browser. The figures come from the register above. Print this page, copy the figures onto the form your DOLE Regional or Field Office uses, and keep the printout with the payroll.</p>
+        <div class="row3">
+          <div class="field">
+            <label for="estab">Establishment name</label>
+            <input type="text" id="estab" maxlength="120" autocomplete="off" data-estab="estab">
+          </div>
+          <div class="field">
+            <label for="nature">Nature of business</label>
+            <input type="text" id="nature" maxlength="120" autocomplete="off" data-estab="nature">
+          </div>
+          <div class="field">
+            <label for="address">Address</label>
+            <input type="text" id="address" maxlength="160" autocomplete="off" data-estab="address">
+          </div>
+        </div>
+        <div class="row3">
+          <div class="field">
+            <label for="contact">Person in charge</label>
+            <input type="text" id="contact" maxlength="120" autocomplete="off" data-estab="contact">
+          </div>
+          <div class="field">
+            <label for="position">Position</label>
+            <input type="text" id="position" maxlength="80" autocomplete="off" data-estab="position">
+          </div>
+          <div class="field">
+            <label for="paidon">Date or dates paid</label>
+            <input type="text" id="paidon" maxlength="80" autocomplete="off" data-estab="paidon">
+          </div>
+        </div>
+        <table class="breakdown" id="dole"><tbody></tbody></table>
+      </section>
+
+      <section class="card block" id="rules-card" aria-labelledby="rules-h">
+        <h2 id="rules-h">Rules, ceilings and dates <span class="hint">verify against the current circular</span></h2>
+        <p class="fine">These are starting points, not a statement of today's law. DOLE and the BIR change them; a labour arbiter, a CBA or your own company policy can be more generous. Change a figure and every result updates. They are saved in this browser only.</p>
+        <div class="errors" id="rules-err" hidden></div>
+        <div class="rategrid" id="rules"></div>
+        <div class="btnrow">
+          <button class="btn ghost" id="rules-reset" type="button">Reset to the built-in figures</button>
+          <button class="btn ghost danger" id="clear" type="button">Clear everything</button>
+        </div>
+      </section>
+
+      <section class="prose">
+        <h2>How it works</h2>
+        <p><strong>Presidential Decree No. 851</strong> obliges employers to pay rank-and-file employees a 13th-month pay. The minimum is <strong>one twelfth of the total basic salary earned within the calendar year</strong>, and the revised implementing guidelines extend it to anyone who worked at least one month during that year — so a joiner or a leaver is paid in proportion to the part of the year they worked.</p>
+        <p>From a monthly basic pay and the hire and separation dates, the tool works out <strong>basic pay earned</strong> one calendar month at a time: a whole month counts in full, a partial month counts as that month's days worked over that month's length. The twelve slices are added, any <strong>no-pay</strong> amount is deducted, and the result is divided by twelve. Figures are kept in whole centavos throughout, so the register adds up exactly.</p>
+        <p>Amounts that are <strong>not</strong> part of basic salary are left out of the base by the revised guidelines: overtime pay, premium pay for rest days and holidays, night shift differential, holiday pay, cost-of-living allowance, and the cash value of unused leave. Enter basic pay only. Anything you already released in the middle of the year goes in <strong>Already released</strong> and is netted off.</p>
+        <p>The 13th-month pay and other benefits are exempt from income tax up to a yearly ceiling; only the excess is taxable compensation. The ceiling is an editable field, because it has changed before and the figure on the current BIR issuance is the one that counts.</p>
+
+        <h2>Worked example</h2>
+        <p>A clerk on ₱20,000 basic a month is hired on 16 April and is still employed on 31 December. ₱3,000 was released in May as an advance.</p>
+        <table class="breakdown">
+          <tbody>
+            <tr><td>April: 15 of 30 days × ₱20,000</td><td class="num">₱10,000.00</td></tr>
+            <tr><td>May to December: 8 whole months × ₱20,000</td><td class="num">₱160,000.00</td></tr>
+            <tr class="sub"><td>Basic pay earned in the year (8.500 months)</td><td class="num">₱170,000.00</td></tr>
+            <tr><td>13th month: ₱170,000 ÷ 12</td><td class="num">₱14,166.67</td></tr>
+            <tr><td>Less the advance released in May</td><td class="num">-₱3,000.00</td></tr>
+            <tr class="total"><td>Net to release</td><td class="num">₱11,166.67</td></tr>
+          </tbody>
+        </table>
+        <p>Nothing is taxable here: ₱14,166.67 is well under the ceiling. A manager on ₱200,000 a month would show a computed ₱200,000 but ₱0.00 due, because PD 851 covers rank-and-file employees only — if you pay managers anyway, the figure is there to use.</p>
+
+        <h2>The rules it implements</h2>
+        <table class="breakdown">
+          <thead><tr><th>Rule</th><th>What the tool does with it</th></tr></thead>
+          <tbody>
+            <tr><td>Presidential Decree No. 851 (13th Month Pay Law)</td><td>Pays rank-and-file employees one twelfth of the basic salary earned in the calendar year</td></tr>
+            <tr><td>Revised Guidelines on the Implementation of the 13th Month Pay Law</td><td>Pro-rates for employees who worked at least one month; excludes overtime, premium, night differential, holiday pay, allowances and unused-leave conversion from basic salary; credits an advance already released</td></tr>
+            <tr><td>DOLE report of compliance</td><td>Lays out the establishment details and the payout figures to copy onto the form, by the date you set</td></tr>
+            <tr><td>Income-tax exemption for 13th month pay and other benefits</td><td>Flags the excess over the ceiling you enter as taxable compensation</td></tr>
+          </tbody>
+        </table>
+        <p class="fine">The two dates and the ceiling are deliberately left as fields: the deadline, the qualifying service and the exempt amount must be checked against the current DOLE and BIR issuances for the year you are paying.</p>
+
+        <details class="assumptions">
+          <summary>What this tool does not do</summary>
+          <p>It is a worksheet, not a filing. It does not submit anything to DOLE or the BIR, reproduce an official form, or compute a penalty for late payment.</p>
+          <p>A partial month is pro-rated by <strong>calendar days of that month</strong>. If your payroll pro-rates by working days, or the employee is daily-paid, put the actual figure from payroll in <strong>Total basic pay earned</strong> instead and the dates become reporting detail only.</p>
+          <p>It takes your word on what counts as basic pay. It cannot tell an allowance that has been integrated into basic salary from one that has not, and it does not read a payroll file.</p>
+          <p>A mid-year salary change is not modelled from the dates. Enter the payroll total, or list the employee twice with the two rates and the dates each applied.</p>
+          <p>It does not decide who is rank-and-file and who is managerial, handle exempted employers, government employees, household workers, those paid purely on commission, boundary or task basis, or apply a CBA that is more generous than the law.</p>
+          <p>Withholding on the taxable excess is not computed — that belongs in the payroll run for the month you release it.</p>
+          <p>Nothing leaves your device. Names, pay and establishment details are kept in this browser's local storage; clearing site data removes them.</p>
+        </details>
+
+        <div class="note">A working aid for HR and payroll, not legal or tax advice. Check the current DOLE and BIR issuances, and your accountant, before you release the money or file the report.</div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <span>Open MSME · open-source tool for MSMEs in India &amp; the Philippines · MIT</span>
+      <span><a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a></span>
+    </div>
+  </footer>
+
+  <script src="assets/ui.js"></script>
+  <script src="assets/thirteenth.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

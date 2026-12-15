@@ -1,0 +1,52 @@
+/* Tool-specific layout on top of the shared Open MSME style.css. */
+.row3 { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+.row6 { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; align-items:end; }
+.rowemp { display:grid; grid-template-columns:2fr 1fr 1.2fr auto; gap:12px; align-items:end; }
+@media (max-width:860px){ .row6 { grid-template-columns:1fr 1fr; } }
+@media (max-width:640px){ .row3, .row6, .rowemp { grid-template-columns:1fr; } }
+.block { margin:22px 0; }
+.fine { font-size:.82rem; color:var(--ink-3); margin:4px 0 12px; }
+.fine.bad { color:var(--bad); }
+.fine.big { font-size:1rem; font-weight:600; color:var(--ink-2); margin-top:9px; }
+.fine.big.bad { color:var(--bad); }
+.tablewrap { overflow-x:auto; }
+.tablewrap:focus-visible { outline:2px solid var(--tool); outline-offset:2px; }
+.breakdown.wide { min-width:860px; }
+.breakdown.wide th { font-size:.76rem; color:var(--ink-2); vertical-align:bottom; }
+.breakdown tfoot td { font-weight:700; border-top:2px solid var(--line-2); border-bottom:none; }
+.breakdown td.num { white-space:nowrap; }
+.breakdown td.off { color:var(--ink-3); }
+.breakdown thead th { font-size:.78rem; }
+
+fieldset.emp { border:1px solid var(--line); border-radius:var(--radius); padding:12px 14px 2px; margin:0 0 14px; min-width:0; }
+fieldset.emp legend { font-size:.8rem; font-weight:700; color:var(--ink-2); padding:0 6px; }
+/* flex drops the whitespace between the label text and its hint: put it back as a gap */
+.emp .field > label, .rategrid .field > label { min-height:2.4em; display:flex; flex-wrap:wrap; align-items:flex-end; gap:0 5px; }
+.check { display:flex; gap:8px; align-items:center; font-size:.88rem; color:var(--ink-2); cursor:pointer; min-height:44px; margin-bottom:14px; }
+.check input { width:18px; height:18px; accent-color:var(--tool); }
+.rowemp .btn { margin-bottom:14px; }
+.btn.danger { color:var(--bad); }
+input[aria-invalid=true] { border-color:var(--bad); outline-color:var(--bad); }
+input[type=date] { width:100%; font:inherit; font-size:.95rem; padding:10px 13px; border-radius:9px; border:1px solid var(--line-2); background:var(--surface); color:var(--ink); }
+input[type=date]:focus { outline:2px solid var(--tool); outline-offset:1px; border-color:var(--tool); }
+
+.errors { font-size:.85rem; color:var(--bad); background:color-mix(in srgb,var(--bad) 7%,var(--surface)); border:1px solid color-mix(in srgb,var(--bad) 30%,var(--line)); border-radius:8px; padding:10px 14px; margin:0 0 14px; }
+.errors ul { margin:0; padding-left:18px; }
+.rategrid { display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:0 12px; }
+.rategrid .field > label { min-height:3.4em; }
+h2 .hint { font-size:.75rem; font-weight:500; color:var(--tool-text); margin-left:6px; }
+
+/* the per-employee working */
+.work { border:1px solid var(--line); border-radius:var(--radius); padding:12px 14px; margin:0 0 12px; }
+.work > summary { cursor:pointer; font-weight:600; font-size:.92rem; color:var(--ink-2); }
+.work > summary .amt { float:right; font-family:var(--mono); font-variant-numeric:tabular-nums; color:var(--tool-text); }
+.work table { margin-top:10px; }
+
+@media print {
+  /* the printout is the register and the DOLE report: the input boxes and the
+     collapsed per-employee working are not part of it */
+  #rules-card, #run-card, #emps-card, #work-card, .note, .btnrow, .hero .lede, .hero .who { display:none; }
+  #dole-card .row3, #dole-card .fine { display:none; } /* the table below repeats these boxes */
+  .tablewrap { overflow:visible; }
+  .breakdown.wide { min-width:0; font-size:.72rem; }
+}

@@ -1,0 +1,116 @@
+# 13th-month pay calculator and release register
+
+A single-page tool that works out each employee's **13th-month pay** under **Presidential
+Decree No. 851**, pro-rates the mid-year joiners and leavers that cause most of the December
+arguments, nets off anything already released, flags the part above the tax-exempt ceiling,
+and prints the **payout register** and the **DOLE report of compliance**.
+
+Part of the **Open MSME** family of free tools for micro and small businesses in India and
+the Philippines. Everything runs in your browser — no accounts, no uploads, no network calls.
+
+**Live:** <https://sreenivas-sadhu-prabhakara.github.io/13th-month-pay-calculator-release/>
+
+## What it does
+
+For each employee you enter the monthly basic pay and, where they did not work the whole
+year, the date hired and the date separated. The tool then:
+
+1. Works out **basic pay earned in the calendar year**, one month at a time. A whole month
+   counts in full; a partial month counts as that month's days worked over that month's
+   length, so 16 April to 31 December is 8.500 months, not "about nine".
+2. Deducts any **no-pay** amount (absences without pay) from that base.
+3. Divides by twelve to get the **13th-month pay**.
+4. Nets off anything **already released** during the year, and says so when an advance was
+   larger than the amount finally due.
+5. Marks who is **not covered** — managerial staff, and anyone under the qualifying service —
+   while still showing the computed figure, because many employers pay them anyway.
+6. Adds the **other bonuses** you enter, compares the yearly total against the **tax-exempt
+   ceiling**, and shows the excess as taxable compensation.
+7. Produces the **payout register** (printable, and downloadable as CSV), a per-employee
+   **working** that shows every step, and a **DOLE report of compliance** worksheet with the
+   establishment details and the figures to copy onto the form.
+
+If payroll already holds the exact basic pay earned — a mid-year raise, a daily-paid worker —
+put that figure in **Total basic pay earned** and it is used instead of the dates.
+
+Money is held in whole centavos as integers from end to end, so the register adds up exactly;
+there is no binary floating point anywhere in the arithmetic.
+
+## Who it's for
+
+Philippine MSME owners and HR or payroll staff who run the 13th month by hand each December
+for a handful to a few dozen employees, and who need a register and a compliance report they
+can show.
+
+## The rules it implements
+
+| Rule | What the tool does with it |
+| --- | --- |
+| **Presidential Decree No. 851** (13th Month Pay Law) | Pays rank-and-file employees one twelfth of the basic salary earned in the calendar year |
+| **Revised Guidelines on the Implementation of the 13th Month Pay Law** | Pro-rates employees who worked at least one month in the year; keeps overtime, premium pay, night shift differential, holiday pay, allowances and unused-leave conversion out of the base; credits an advance already released |
+| **DOLE report of compliance** | Lays out the establishment details and the payout figures to copy onto the form your DOLE Regional or Field Office uses, by the date you set |
+| **Income-tax exemption for 13th month pay and other benefits** | Flags the yearly total above the ceiling you enter as taxable compensation |
+
+Five figures are deliberately left as **editable fields marked "verify against the current
+circular"**, because they change and the issuance in force for the year you are paying is the
+one that counts:
+
+| Field | Built-in starting point |
+| --- | --- |
+| Divide total basic pay by | 12 — PD 851 sets the minimum at one twelfth |
+| Least months worked to qualify | 1 month in the calendar year |
+| Tax-exempt ceiling, 13th month + other benefits | ₱90,000 for the year |
+| Pay on or before | 24 December of the year being paid |
+| File the DOLE report on or before | 15 January of the following year |
+
+No rate, ceiling or date is hard-wired: change one and every figure on the page updates.
+
+## Install and run
+
+It is a static page — no build step, no dependencies, no network calls. Open `index.html`
+directly, or serve the folder:
+
+```sh
+git clone https://github.com/Sreenivas-Sadhu-Prabhakara/13th-month-pay-calculator-release.git
+cd 13th-month-pay-calculator-release
+python3 -m http.server 8234
+```
+
+Then visit <http://localhost:8234/>.
+
+To run the tests for the core logic (Node 18 or newer, no packages to install):
+
+```sh
+node --test
+```
+
+The arithmetic lives in `assets/thirteenth.js` as pure functions with no DOM and no browser
+APIs, so the same file is imported by the test and loaded by the page. `assets/app.js` is only
+the wiring. `test/thirteenth.test.cjs` covers the rounding, the calendar maths, pro-ration for
+joiners and leavers, the exclusions, the ceiling, the register totals and the CSV escaping.
+
+## Scope and accuracy
+
+This is a working aid for HR and payroll, **not legal or tax advice**, and not a filing.
+
+- It does not submit anything to DOLE or the BIR, reproduce an official form, or compute a
+  penalty for late payment.
+- A partial month is pro-rated by **calendar days of that month**. If your payroll pro-rates
+  by working days, or the employee is daily-paid, enter the actual payroll figure under
+  **Total basic pay earned** instead; the dates then serve only as reporting detail.
+- It takes your word on what counts as basic pay. It cannot tell an allowance that has been
+  integrated into basic salary from one that has not, and it does not read a payroll file.
+- A mid-year salary change is not derived from the dates — enter the payroll total, or list
+  the employee twice with the two rates and the dates each applied.
+- It does not decide who is rank-and-file and who is managerial, and does not handle exempted
+  employers, government employees, household workers, employees paid purely on commission,
+  boundary or task basis, or a CBA more generous than the law.
+- Withholding tax on the taxable excess is not computed; that belongs in the payroll run for
+  the month you release it.
+- Nothing leaves your device. Names, pay and establishment details are kept in this browser's
+  local storage; clearing site data removes them.
+
+Check the current DOLE and BIR issuances, and your accountant, before you release the money or
+file the report.
+
+MIT licensed.
