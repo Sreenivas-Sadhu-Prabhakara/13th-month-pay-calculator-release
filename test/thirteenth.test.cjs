@@ -260,6 +260,46 @@ test("summarize adds the register up", () => {
   assert.equal(T.summarize([]).due, 0n);
 });
 
+test("DOLE's own worked figures for 2026 (Labor Advisory 21, series of 2026) come out the same", () => {
+  const p = T.parseParams(T.defaultParamText(2026), 2026).params;
+  const due = (basic) => T.formatPHP(T.computeEmployee({
+    rankAndFile: true, monthly: 0n, hired: null, separated: null, basicOverride: T.parseMoney(basic),
+    unpaid: 0n, otherBenefits: 0n, advance: 0n
+  }, p).due);
+  assert.equal(due("228,010.04"), "₱19,000.84");
+  assert.equal(due("120,000.00"), "₱10,000.00"); // piece rate: total earnings
+  assert.equal(due("235,560.04"), "₱19,630.00"); // fixed wage, the ₱30,000 commission left out
+});
+
+test("a whole calendar month of work qualifies, one day less does not", () => {
+  const p = T.parseParams(T.defaultParamText(2026), 2026).params;
+  const covered = (hired, separated) => T.computeEmployee({
+    rankAndFile: true, monthly: 2000000n, hired: T.parseDate(hired), separated: T.parseDate(separated), basicOverride: null,
+    unpaid: 0n, otherBenefits: 0n, advance: 0n
+  }, p).covered;
+  assert.equal(covered("2026-02-10", "2026-03-09"), true);
+  assert.equal(covered("2026-02-10", "2026-03-08"), false);
+  assert.equal(covered("2026-12-01", ""), true);
+  assert.equal(covered("2026-12-02", ""), false);
+  assert.equal(covered("2025-12-10", "2026-01-31"), true); // counted from 1 January
+  assert.equal(covered("2025-12-10", "2026-01-30"), false);
+  assert.equal(covered("2026-01-31", "2026-02-28"), true);
+});
+
+test("a register opened later counts from that day, and an unpaid date is not shown as paid", () => {
+  const saved = (paidon) => ({ asof: "2026-12-10", paidon, rules: T.defaultParamText(2026) });
+  assert.equal(T.reopen(saved(""), "2026-12-24").asof, "2026-12-24");
+  assert.equal(T.reopen(saved("2026-12-24"), "2026-12-22").paidon, "");
+  assert.equal(T.reopen(saved("2026-12-24"), "2026-12-24").paidon, "2026-12-24");
+  assert.equal(T.reopen(saved("18 December"), "2026-12-22").paidon, "18 December");
+});
+
+test("one person on two lines is named, and a line with nothing due is not a worker benefitted", () => {
+  assert.deepEqual(T.listedTwice(["Ana Reyes", "ana  reyes.", "", "", "Ben Cruz", "Ana Reyes"]), ["ana  reyes."]);
+  const r = (due) => ({ covered: true, monthsMilli: 12000n, basicNet: 0n, due, advance: 0n, net: due, taxable: 0n });
+  assert.equal(T.summarize([r(100n), r(0n)]).benefitted, 1);
+});
+
 test("the DOLE report is filed online, and only a published date reads as confirmed", () => {
   const d = (y) => T.parseDate(T.defaultParamText(y).reportBy);
   assert.equal(T.reportLabel(2025, d(2025)), "Report online at reports.dole.gov.ph on or before");

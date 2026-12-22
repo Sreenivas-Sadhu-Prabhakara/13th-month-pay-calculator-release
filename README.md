@@ -31,7 +31,12 @@ year, the date hired and the date separated. The tool then:
    establishment details and the figures to enter online at <https://reports.dole.gov.ph/>.
 
 If payroll already holds the exact basic pay earned — a mid-year raise, a daily-paid worker —
-put that figure in **Total basic pay earned** and it is used instead of the dates.
+put that figure in **Total basic pay earned** and it is used instead of the dates. For piece-rate
+staff it is the year's total earnings. For staff on a fixed wage plus commission it depends on the
+year: for 2026 pay DOLE leaves the commission out unless it is part of basic salary; for 2025 pay it
+counted it.
+
+The countdown always starts from today's date, not from the day the register was last saved.
 
 Money is held in whole centavos as integers from end to end, so the register adds up exactly;
 there is no binary floating point anywhere in the arithmetic.
@@ -48,8 +53,10 @@ can show.
 | --- | --- |
 | **Presidential Decree No. 851** (13th Month Pay Law) | Pays rank-and-file employees one twelfth of the basic salary earned in the calendar year |
 | **Revised Guidelines on the Implementation of the 13th Month Pay Law** | Pro-rates employees who worked at least one month in the year; keeps overtime, premium pay, night shift differential, holiday pay, allowances and unused-leave conversion out of the base; credits an advance already released |
+| **DOLE Labor Advisory No. 21, series of 2026** | For 2026 pay: deadline 24 December 2026, no exemption or deferment, total earnings as the base for piece-rate staff, and commission left out unless it is part of basic salary. Source: [SunStar, 10 November 2026](https://www.sunstar.com.ph/manila/dole-clarifies-13th-month-pay-rules-ensures-workers-receive-rightful-benefits), which prints DOLE's worked figures (the tests use them); "no exemptions or deferments" is from the [Daily Tribune](https://tribune.net.ph/2026/11/09/dole-reminds-employers-of-deadline-for-13th-month-pay). The advisory itself was not read |
+| **DOLE Labor Advisory No. 16, series of 2025** | For 2025 pay: fixed wage **and** commission in the base. Source: [Grant Thornton](https://www.grantthornton.com.ph/technical-alerts/outsourcing-alert/2025/guidelines-on-the-payment-of-13th-month-pay/) |
 | **DOLE report of compliance** | Lays out the establishment details and the payout figures to enter in the DOLE Online Compliance Portal, <https://reports.dole.gov.ph/>, by the date you set. Source: Labor Advisory No. 16, series of 2025, as [reproduced by Grant Thornton](https://www.grantthornton.com.ph/technical-alerts/outsourcing-alert/2025/guidelines-on-the-payment-of-13th-month-pay/) on 23 December 2025 (read 22 December 2026) |
-| **Income-tax exemption for 13th month pay and other benefits** | Flags the yearly total above the ceiling you enter as taxable compensation |
+| **Income-tax exemption for 13th month pay and other benefits**: ₱90,000 a year, [BIR Revenue Regulations No. 11-2018](https://bir-cdn.bir.gov.ph/local/pdf/RR%20No.%2011-2018.pdf), Section 2.78.1(B)(11) | Flags the yearly total above the ceiling you enter as taxable compensation |
 
 Five figures are deliberately left as **editable fields marked "verify against the current
 circular"**, because they change and the issuance in force for the year you are paying is the
@@ -58,10 +65,10 @@ one that counts:
 | Field | Built-in starting point |
 | --- | --- |
 | Divide total basic pay by | 12 — PD 851 sets the minimum at one twelfth |
-| Least months worked to qualify | 1 month in the calendar year |
+| Least months worked to qualify | 1 month in the calendar year. A whole calendar month counts whatever its days, so 10 February to 9 March qualifies |
 | Tax-exempt ceiling, 13th month + other benefits | ₱90,000 for the year |
 | Pay on or before | 24 December of the year being paid. For 2026: Labor Advisory No. 21, series of 2026, as [reported by the Daily Tribune](https://tribune.net.ph/2026/11/10/dole-issues-13th-month-pay-rules) on 11 November 2026 |
-| File the DOLE report on or before | 15 January of the following year. Confirmed only for 2025 pay (15 January 2026, Labor Advisory No. 16, series of 2025). No date for 2026 pay was found by 22 December 2026, so the page marks 15 January 2027 as expected: check the portal or your DOLE Regional Office |
+| File the DOLE report on or before | 15 January of the following year. Confirmed only for 2025 pay (15 January 2026, Labor Advisory No. 16, series of 2025). No date or portal notice for 2026 pay was found by 22 December 2026, so the page marks 15 January 2027 as expected: check the portal or your DOLE Regional Office |
 
 No rate, ceiling or date is hard-wired: change one and every figure on the page updates.
 
@@ -100,10 +107,11 @@ This is a working aid for HR and payroll, **not legal or tax advice**, and not a
   **Total basic pay earned** instead; the dates then serve only as reporting detail.
 - It takes your word on what counts as basic pay. It cannot tell an allowance that has been
   integrated into basic salary from one that has not, and it does not read a payroll file.
-- A mid-year salary change is not derived from the dates — enter the payroll total, or list
-  the employee twice with the two rates and the dates each applied.
-- It does not decide who is rank-and-file and who is managerial, and does not handle exempted
-  employers, government employees, household workers, employees paid purely on commission,
+- A mid-year salary change is not derived from the dates — enter the payroll total. Do not list
+  the employee twice: the report would count two people and the ceiling would be tested on each
+  line by itself. The page warns when a name appears twice.
+- It does not decide who is rank-and-file and who is managerial, and does not handle
+  government employees, household workers, employees paid purely on commission,
   boundary or task basis, or a CBA more generous than the law.
 - Withholding tax on the taxable excess is not computed; that belongs in the payroll run for
   the month you release it.

@@ -28,6 +28,13 @@
     (kids || []).forEach(function (c) { n.appendChild(c); });
     return n;
   }
+  // On a phone each row is stacked (tool.css), so every cell carries its column's name.
+  function label(table) {
+    var heads = table.tHead.rows[0].cells;
+    table.querySelectorAll("tbody tr, tfoot tr").forEach(function (r) {
+      Array.prototype.forEach.call(r.cells, function (c, i) { c.setAttribute("data-label", heads[i].textContent); });
+    });
+  }
   function clear(node) { while (node.firstChild) node.removeChild(node.firstChild); return node; }
   function todayISO() {
     var d = new Date();
@@ -43,7 +50,6 @@
     var year = new Date().getFullYear();
     var S = { year: String(year), asof: todayISO(), rules: T.defaultParamText(year), employees: [blankEmp()] };
     ESTAB.forEach(function (k) { S[k] = ""; });
-    S.paidon = S.rules.payBy;
     return S;
   }
   var S;
@@ -194,6 +200,8 @@
     if (baddates) warn.push(baddates + " date" + (baddates > 1 ? "s are" : " is") + " not a real date and ignored.");
     var owed = rows.filter(function (r) { return r.net < 0n; }).length;
     if (owed) warn.push(owed + " employee" + (owed > 1 ? "s have" : " has") + " been released more than the amount due.");
+    var twice = T.listedTwice(S.employees.map(function (e) { return e.name; }));
+    if (twice.length) warn.push("Listed more than once: " + twice.join(", ") + ". The report then counts each line as a person, and the tax-exempt ceiling is tested on each line by itself. Use one line, with the year's total in Total basic pay earned.");
     $("msg").textContent = warn.join(" ");
     $("msg").className = "fine" + (warn.length ? " bad" : "");
 
@@ -203,6 +211,7 @@
       if (!r.covered) row.cells[3].className = "num off";
       return row;
     }), tr(["Total (" + t.headcount + ")", "", t.basicNet, t.due, t.advance, t.net, t.taxable, t.covered + " covered"]));
+    label($("register"));
 
     renderWorking(rows, p);
     renderDole(t, p, y);
@@ -243,13 +252,13 @@
       tr(["Nature of business", txt("nature")]),
       tr(["Calendar year covered", String(y)]),
       tr(["Total employees in this register", String(t.headcount)]),
-      tr(["Employees covered by PD 851 and paid", String(t.covered)]),
+      tr(["Workers benefitted (13th-month pay due under PD 851)", String(t.benefitted)]),
       tr(["Total 13th-month pay due for the year", t.due]),
       tr(["Of which already released during the year", t.advance]),
-      tr(["Balance released on the payout date", t.net], "sub"),
+      tr(["Balance to release", t.net], "sub"),
       tr(["Amount above the tax-exempt ceiling (taxable)", t.taxable]),
       tr(["Date or dates paid", txt("paidon")]),
-      tr(["Paid on or before", T.formatDate(p.payBy)]),
+      tr(["Deadline for payment", T.formatDate(p.payBy)]),
       tr([T.reportLabel(y, p.reportBy), T.formatDate(p.reportBy)], "total"),
       tr(["Person in charge", txt("contact") + (S.position.trim() ? " · " + S.position.trim() : "")])
     ]);
@@ -354,11 +363,20 @@
 
   // ---------- start ----------
 
+  // A page left open overnight takes the new day when it is looked at again.
+  var openedOn = todayISO();
+  document.addEventListener("visibilitychange", function () {
+    if (document.hidden || openedOn === todayISO()) return;
+    S.asof = openedOn = todayISO();
+    buildRun(); render();
+  });
+
   // Saved state from an older or damaged copy must not break the page: fall back to a clean start.
   try {
     S = JSON.parse(localStorage.getItem(KEY));
     if (!S || !S.rules || !Array.isArray(S.employees) || !S.employees.length) throw new Error("no saved state");
     ESTAB.forEach(function (k) { if (typeof S[k] !== "string") S[k] = ""; });
+    T.reopen(S, openedOn);
     buildAll();
   } catch (e) {
     S = defaults();

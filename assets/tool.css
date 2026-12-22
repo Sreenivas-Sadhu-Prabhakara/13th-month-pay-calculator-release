@@ -42,6 +42,16 @@ h2 .hint { font-size:.75rem; font-weight:500; color:var(--tool-text); margin-lef
 .work > summary .amt { float:right; font-family:var(--mono); font-variant-numeric:tabular-nums; color:var(--tool-text); }
 .work table { margin-top:10px; }
 
+/* On a phone each register row is stacked, so no amount is cut in half. */
+@media screen and (max-width:640px) {
+  .breakdown.wide { min-width:0; }
+  .breakdown.wide thead, .breakdown.wide td:empty { display:none; }
+  .breakdown.wide tr { display:block; padding:8px 0; border-bottom:1px solid var(--line-2); }
+  .breakdown.wide tbody td, .breakdown.wide tfoot td { display:flex; justify-content:space-between; gap:16px; border:0; padding:3px 4px; text-align:right; }
+  .breakdown.wide tbody td:empty, .breakdown.wide tfoot td:empty { display:none; }
+  .breakdown.wide [data-label]::before { content:attr(data-label); font-family:var(--sans); font-weight:400; color:var(--ink-3); text-align:left; }
+}
+
 @media print {
   /* the printout is the register and the DOLE report: the input boxes and the
      collapsed per-employee working are not part of it */

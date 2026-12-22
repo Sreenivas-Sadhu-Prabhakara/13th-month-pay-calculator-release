@@ -65,6 +65,7 @@
       <section class="card block" id="emps-card" aria-labelledby="emps-h">
         <h2 id="emps-h">2. Employees</h2>
         <p class="fine">Monthly basic pay and the two dates are enough for most staff. If payroll already has the exact basic pay earned for the year — a mid-year raise, a daily-paid worker — put it in <strong>Total basic pay earned</strong> and it is used instead of the dates.</p>
+        <p class="fine"><strong>Piece rate:</strong> use the year's total earnings there. <strong>Fixed wage plus commission:</strong> for 2026 pay, leave the commission out unless you treat it as part of basic salary (DOLE Labor Advisory No. 21, series of 2026). For 2025 pay, DOLE counted the commission too (Labor Advisory No. 16, series of 2025).</p>
         <div id="emps"></div>
         <div class="btnrow">
           <button class="btn primary" id="add" type="button">Add employee</button>
@@ -102,7 +103,7 @@
 
       <section class="card block" id="dole-card" aria-labelledby="dole-h">
         <h2 id="dole-h">4. DOLE report of compliance</h2>
-        <p class="fine">The establishment details go in once and stay in this browser. The figures come from the register above. File the report online at <a href="https://reports.dole.gov.ph/" rel="noopener">reports.dole.gov.ph</a>, the DOLE Online Compliance Portal, using these figures. It also asks for the amount given to each employee, which is in the register, and the telephone number of the person giving the information. Last cycle's deadline was 15 January 2026. Expect 15 January 2027 for 2026 pay, but check the portal or your DOLE Regional Office. Keep a printout of this page with the payroll as your own record.</p>
+        <p class="fine">The establishment details go in once and stay in this browser. The figures come from the register above. File the report online at <a href="https://reports.dole.gov.ph/" rel="noopener">reports.dole.gov.ph</a>, the DOLE Online Compliance Portal, using these figures. It also asks for the amount given to each employee, which is in the register, and the telephone number of the person giving the information. These are last cycle's instructions, for 2025 pay, and that deadline was 15 January 2026. No notice about the report for 2026 pay had been found by 22 December 2026: expect the same portal and 15 January 2027, but check the portal or your DOLE Regional Office. Keep a printout of this page with the payroll as your own record.</p>
         <div class="row3">
           <div class="field">
             <label for="estab">Establishment name</label>
@@ -127,7 +128,7 @@
             <input type="text" id="position" maxlength="80" autocomplete="off" data-estab="position">
           </div>
           <div class="field">
-            <label for="paidon">Date or dates paid</label>
+            <label for="paidon">Date or dates paid <span class="hint">the day the money was given</span></label>
             <input type="text" id="paidon" maxlength="80" autocomplete="off" data-estab="paidon">
           </div>
         </div>
@@ -147,9 +148,9 @@
 
       <section class="prose">
         <h2>How it works</h2>
-        <p><strong>Presidential Decree No. 851</strong> obliges employers to pay rank-and-file employees a 13th-month pay. The minimum is <strong>one twelfth of the total basic salary earned within the calendar year</strong>, and the revised implementing guidelines extend it to anyone who worked at least one month during that year — so a joiner or a leaver is paid in proportion to the part of the year they worked.</p>
+        <p><strong>Presidential Decree No. 851</strong> obliges employers to pay rank-and-file employees a 13th-month pay. The minimum is <strong>one twelfth of the total basic salary earned within the calendar year</strong>, and the revised implementing guidelines extend it to anyone who worked at least one month during that year — so a joiner or a leaver is paid in proportion to the part of the year they worked. Resigned and dismissed staff, and staff on maternity leave who received the salary differential, are covered too. DOLE accepts no request for exemption or deferment.</p>
         <p>From a monthly basic pay and the hire and separation dates, the tool works out <strong>basic pay earned</strong> one calendar month at a time: a whole month counts in full, a partial month counts as that month's days worked over that month's length. The twelve slices are added, any <strong>no-pay</strong> amount is deducted, and the result is divided by twelve. Figures are kept in whole centavos throughout, so the register adds up exactly.</p>
-        <p>Amounts that are <strong>not</strong> part of basic salary are left out of the base by the revised guidelines: overtime pay, premium pay for rest days and holidays, night shift differential, holiday pay, cost-of-living allowance, and the cash value of unused leave. Enter basic pay only. Anything you already released in the middle of the year goes in <strong>Already released</strong> and is netted off.</p>
+        <p>Amounts that are <strong>not</strong> part of basic salary are left out of the base by the revised guidelines: overtime pay, premium pay for rest days and holidays, night shift differential, holiday pay, cost-of-living allowance, and the cash value of unused leave. They count only when an agreement, company practice or policy treats them as basic salary. Enter basic pay only. Anything you already released in the middle of the year goes in <strong>Already released</strong> and is netted off.</p>
         <p>The 13th-month pay and other benefits are exempt from income tax up to a yearly ceiling; only the excess is taxable compensation. The ceiling is an editable field, because it has changed before and the figure on the current BIR issuance is the one that counts.</p>
 
         <h2>Worked example</h2>
@@ -172,8 +173,9 @@
           <tbody>
             <tr><td>Presidential Decree No. 851 (13th Month Pay Law)</td><td>Pays rank-and-file employees one twelfth of the basic salary earned in the calendar year</td></tr>
             <tr><td>Revised Guidelines on the Implementation of the 13th Month Pay Law</td><td>Pro-rates for employees who worked at least one month; excludes overtime, premium, night differential, holiday pay, allowances and unused-leave conversion from basic salary; credits an advance already released</td></tr>
+            <tr><td>DOLE Labor Advisory No. 21, series of 2026, as <a href="https://www.sunstar.com.ph/manila/dole-clarifies-13th-month-pay-rules-ensures-workers-receive-rightful-benefits" rel="noopener">reported by SunStar</a> on 10 November 2026</td><td>For 2026 pay: 24 December 2026 deadline; total earnings for piece-rate staff; commission left out unless it is part of basic salary</td></tr>
             <tr><td>DOLE report of compliance</td><td>Lays out the establishment details and the payout figures to enter online at <a href="https://reports.dole.gov.ph/" rel="noopener">reports.dole.gov.ph</a>, by the date you set</td></tr>
-            <tr><td>Income-tax exemption for 13th month pay and other benefits</td><td>Flags the excess over the ceiling you enter as taxable compensation</td></tr>
+            <tr><td>Income-tax exemption for 13th month pay and other benefits (<a href="https://bir-cdn.bir.gov.ph/local/pdf/RR%20No.%2011-2018.pdf" rel="noopener">BIR Revenue Regulations No. 11-2018</a>, Section 2.78.1(B)(11): ₱90,000)</td><td>Flags the excess over the ceiling you enter as taxable compensation</td></tr>
           </tbody>
         </table>
         <p class="fine">The two dates and the ceiling are deliberately left as fields: the deadline, the qualifying service and the exempt amount must be checked against the current DOLE and BIR issuances for the year you are paying.</p>
@@ -183,8 +185,8 @@
           <p>It is a worksheet, not a filing. It does not submit anything to DOLE or the BIR, reproduce an official form, or compute a penalty for late payment.</p>
           <p>A partial month is pro-rated by <strong>calendar days of that month</strong>. If your payroll pro-rates by working days, or the employee is daily-paid, put the actual figure from payroll in <strong>Total basic pay earned</strong> instead and the dates become reporting detail only.</p>
           <p>It takes your word on what counts as basic pay. It cannot tell an allowance that has been integrated into basic salary from one that has not, and it does not read a payroll file.</p>
-          <p>A mid-year salary change is not modelled from the dates. Enter the payroll total, or list the employee twice with the two rates and the dates each applied.</p>
-          <p>It does not decide who is rank-and-file and who is managerial, handle exempted employers, government employees, household workers, those paid purely on commission, boundary or task basis, or apply a CBA that is more generous than the law.</p>
+          <p>A mid-year salary change is not modelled from the dates. Enter the payroll total in <strong>Total basic pay earned</strong>. Do not list the employee twice: the report would count two people and the tax-exempt ceiling would be tested on each line by itself.</p>
+          <p>It does not decide who is rank-and-file and who is managerial, handle government employees, household workers, those paid purely on commission, boundary or task basis, or apply a CBA that is more generous than the law.</p>
           <p>Withholding on the taxable excess is not computed — that belongs in the payroll run for the month you release it.</p>
           <p>Nothing leaves your device. Names, pay and establishment details are kept in this browser's local storage; clearing site data removes them.</p>
         </details>

@@ -83,6 +83,13 @@
     return to.d >= from.d ? to.d - from.d + 1 : 0;
   }
 
+  // Whole calendar months from start to end, both inclusive: 10 February to 9 March is one.
+  function wholeMonths(start, end) {
+    var last = end.d === daysInMonth(end.y, end.m);
+    var n = (end.y - start.y) * 12 + end.m - start.m + (last ? 1 : 0);
+    return (last ? 1 : end.d + 1) >= start.d ? n : n - 1;
+  }
+
   // ---------- rules and ceilings (defaults the user can edit) ----------
 
   // The report of compliance goes in online, not on a paper form: Labor Advisory No. 16, series of 2025,
@@ -170,7 +177,8 @@
     var reason = "";
     if (!employed) reason = "not-employed";
     else if (!e.rankAndFile) reason = "managerial";
-    else if (monthsMilli < p.minMonths) reason = "short-service";
+    // 10 February to 9 March is a month of work although 19/28 + 9/31 adds up to only 0.969.
+    else if (monthsMilli < p.minMonths && BigInt(wholeMonths(start, end)) * MILLI < p.minMonths) reason = "short-service";
     var covered = reason === "";
 
     var due = covered ? thirteenth : 0n;
@@ -201,12 +209,33 @@
     return base + " · " + span;
   }
 
+  // A saved register as it should look when it is opened on `today` (YYYY-MM-DD). The saved "today" is
+  // dropped: an old one shows days left after the deadline has passed. Earlier versions filled in the
+  // deadline as the date paid; while that day is still to come, nobody has been paid on it.
+  function reopen(saved, today) {
+    saved.asof = today;
+    if (saved.paidon === saved.rules.payBy && saved.paidon > today) saved.paidon = "";
+    return saved;
+  }
+
+  // Names on more than one line, ignoring case, spaces and punctuation.
+  function listedTwice(names) {
+    var seen = {}, out = [];
+    names.forEach(function (n) {
+      var k = n.toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
+      if (k && seen[k] === 1) out.push(n.trim());
+      seen[k] = (seen[k] || 0) + 1;
+    });
+    return out;
+  }
+
   // Register totals. `rows` are computeEmployee results.
   function summarize(rows) {
-    var t = { headcount: rows.length, covered: 0, basicNet: 0n, due: 0n, advance: 0n, net: 0n, taxable: 0n, prorated: 0 };
+    var t = { headcount: rows.length, covered: 0, benefitted: 0, basicNet: 0n, due: 0n, advance: 0n, net: 0n, taxable: 0n, prorated: 0 };
     rows.forEach(function (r) {
       if (r.covered) {
         t.covered++;
+        if (r.due > 0n) t.benefitted++;
         if (r.monthsMilli < 12000n) t.prorated++;
       }
       t.basicNet += r.basicNet;
@@ -236,6 +265,7 @@
     formatPHP: formatPHP, formatMonths: formatMonths,
     isLeap: isLeap, daysInMonth: daysInMonth, parseDate: parseDate, formatDate: formatDate,
     cmpDate: cmpDate, dayNumber: dayNumber, daysBetween: daysBetween, daysInMonthWorked: daysInMonthWorked,
+    wholeMonths: wholeMonths, reopen: reopen, listedTwice: listedTwice,
     defaultParamText: defaultParamText, reportLabel: reportLabel, PARAM_FIELDS: PARAM_FIELDS, parseParams: parseParams,
     computeEmployee: computeEmployee, statusText: statusText, REASON_TEXT: REASON_TEXT,
     summarize: summarize, csv: csv
