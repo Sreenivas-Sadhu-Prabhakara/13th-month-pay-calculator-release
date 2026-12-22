@@ -85,6 +85,20 @@
 
   // ---------- rules and ceilings (defaults the user can edit) ----------
 
+  // The report of compliance goes in online, not on a paper form: Labor Advisory No. 16, series of 2025,
+  // reproduced at https://www.grantthornton.com.ph/technical-alerts/outsourcing-alert/2025/guidelines-on-the-payment-of-13th-month-pay/
+  // It set 15 January 2026 for 2025 pay. No date had been found for 2026 pay by 22 December 2026, so 15 January
+  // is only the expected date for any year not listed here.
+  var DOLE_PORTAL = "reports.dole.gov.ph";
+  var CONFIRMED_REPORT_DATES = { 2025: "2026-01-15" };
+
+  // What to print beside the report date `by` ({y,m,d}) for pay of `year`.
+  function reportLabel(year, by) {
+    var label = "Report online at " + DOLE_PORTAL + " on or before";
+    var assumed = !CONFIRMED_REPORT_DATES[year] && formatDate(by) === defaultParamText(year).reportBy;
+    return assumed ? label + " (expected from last cycle's date, not confirmed: check the portal or your DOLE Regional Office)" : label;
+  }
+
   // Every one of these is shown in an editable field marked "verify against the
   // current circular". They are starting points, not a statement of today's law.
   function defaultParamText(year) {
@@ -101,7 +115,7 @@
     { key: "minMonths", kind: "months", label: "Least months worked to qualify", hint: "PD 851: at least one month in the calendar year" },
     { key: "taxCeiling", kind: "money", label: "Tax-exempt ceiling, 13th month + other benefits ₱", hint: "the yearly total above which the excess is taxable" },
     { key: "payBy", kind: "date", label: "Pay on or before", hint: "the statutory deadline for the calendar year" },
-    { key: "reportBy", kind: "date", label: "File the DOLE report on or before", hint: "report of compliance to your DOLE office" }
+    { key: "reportBy", kind: "date", label: "File the DOLE report on or before", hint: "online at " + DOLE_PORTAL + ". Last cycle's deadline was 15 January 2026; check the portal for this one" }
   ];
 
   // Text -> usable parameters. Returns { params, errors }; params is null when errors exist.
@@ -222,7 +236,7 @@
     formatPHP: formatPHP, formatMonths: formatMonths,
     isLeap: isLeap, daysInMonth: daysInMonth, parseDate: parseDate, formatDate: formatDate,
     cmpDate: cmpDate, dayNumber: dayNumber, daysBetween: daysBetween, daysInMonthWorked: daysInMonthWorked,
-    defaultParamText: defaultParamText, PARAM_FIELDS: PARAM_FIELDS, parseParams: parseParams,
+    defaultParamText: defaultParamText, reportLabel: reportLabel, PARAM_FIELDS: PARAM_FIELDS, parseParams: parseParams,
     computeEmployee: computeEmployee, statusText: statusText, REASON_TEXT: REASON_TEXT,
     summarize: summarize, csv: csv
   };

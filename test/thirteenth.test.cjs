@@ -260,6 +260,15 @@ test("summarize adds the register up", () => {
   assert.equal(T.summarize([]).due, 0n);
 });
 
+test("the DOLE report is filed online, and only a published date reads as confirmed", () => {
+  const d = (y) => T.parseDate(T.defaultParamText(y).reportBy);
+  assert.equal(T.reportLabel(2025, d(2025)), "Report online at reports.dole.gov.ph on or before");
+  assert.match(T.reportLabel(2026, d(2026)), /reports\.dole\.gov\.ph.*expected.*not confirmed/);
+  // A date the user typed from a DOLE notice is theirs, not our guess.
+  assert.doesNotMatch(T.reportLabel(2026, T.parseDate("2027-01-20")), /expected/);
+  assert.match(T.PARAM_FIELDS.find((f) => f.key === "reportBy").hint, /online at reports\.dole\.gov\.ph/);
+});
+
 test("parseParams reports every bad field and blocks the result", () => {
   const bad = T.parseParams({ divisor: "0", minMonths: "x", taxCeiling: "-1", payBy: "24-12-2026", reportBy: "" }, 2026);
   assert.equal(bad.params, null);

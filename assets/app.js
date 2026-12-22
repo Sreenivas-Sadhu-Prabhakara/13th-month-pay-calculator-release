@@ -250,7 +250,7 @@
       tr(["Amount above the tax-exempt ceiling (taxable)", t.taxable]),
       tr(["Date or dates paid", txt("paidon")]),
       tr(["Paid on or before", T.formatDate(p.payBy)]),
-      tr(["Report to be filed on or before", T.formatDate(p.reportBy)], "total"),
+      tr([T.reportLabel(y, p.reportBy), T.formatDate(p.reportBy)], "total"),
       tr(["Person in charge", txt("contact") + (S.position.trim() ? " · " + S.position.trim() : "")])
     ]);
   }

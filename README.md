@@ -3,7 +3,7 @@
 A single-page tool that works out each employee's **13th-month pay** under **Presidential
 Decree No. 851**, pro-rates the mid-year joiners and leavers that cause most of the December
 arguments, nets off anything already released, flags the part above the tax-exempt ceiling,
-and prints the **payout register** and the **DOLE report of compliance**.
+and prints the **payout register** and the figures for the online **DOLE report of compliance**.
 
 Part of the **Open MSME** family of free tools for micro and small businesses in India and
 the Philippines. Everything runs in your browser — no accounts, no uploads, no network calls.
@@ -28,7 +28,7 @@ year, the date hired and the date separated. The tool then:
    ceiling**, and shows the excess as taxable compensation.
 7. Produces the **payout register** (printable, and downloadable as CSV), a per-employee
    **working** that shows every step, and a **DOLE report of compliance** worksheet with the
-   establishment details and the figures to copy onto the form.
+   establishment details and the figures to enter online at <https://reports.dole.gov.ph/>.
 
 If payroll already holds the exact basic pay earned — a mid-year raise, a daily-paid worker —
 put that figure in **Total basic pay earned** and it is used instead of the dates.
@@ -48,7 +48,7 @@ can show.
 | --- | --- |
 | **Presidential Decree No. 851** (13th Month Pay Law) | Pays rank-and-file employees one twelfth of the basic salary earned in the calendar year |
 | **Revised Guidelines on the Implementation of the 13th Month Pay Law** | Pro-rates employees who worked at least one month in the year; keeps overtime, premium pay, night shift differential, holiday pay, allowances and unused-leave conversion out of the base; credits an advance already released |
-| **DOLE report of compliance** | Lays out the establishment details and the payout figures to copy onto the form your DOLE Regional or Field Office uses, by the date you set |
+| **DOLE report of compliance** | Lays out the establishment details and the payout figures to enter in the DOLE Online Compliance Portal, <https://reports.dole.gov.ph/>, by the date you set. Source: Labor Advisory No. 16, series of 2025, as [reproduced by Grant Thornton](https://www.grantthornton.com.ph/technical-alerts/outsourcing-alert/2025/guidelines-on-the-payment-of-13th-month-pay/) on 23 December 2025 (read 22 December 2026) |
 | **Income-tax exemption for 13th month pay and other benefits** | Flags the yearly total above the ceiling you enter as taxable compensation |
 
 Five figures are deliberately left as **editable fields marked "verify against the current
@@ -60,8 +60,8 @@ one that counts:
 | Divide total basic pay by | 12 — PD 851 sets the minimum at one twelfth |
 | Least months worked to qualify | 1 month in the calendar year |
 | Tax-exempt ceiling, 13th month + other benefits | ₱90,000 for the year |
-| Pay on or before | 24 December of the year being paid |
-| File the DOLE report on or before | 15 January of the following year |
+| Pay on or before | 24 December of the year being paid. For 2026: Labor Advisory No. 21, series of 2026, as [reported by the Daily Tribune](https://tribune.net.ph/2026/11/10/dole-issues-13th-month-pay-rules) on 11 November 2026 |
+| File the DOLE report on or before | 15 January of the following year. Confirmed only for 2025 pay (15 January 2026, Labor Advisory No. 16, series of 2025). No date for 2026 pay was found by 22 December 2026, so the page marks 15 January 2027 as expected: check the portal or your DOLE Regional Office |
 
 No rate, ceiling or date is hard-wired: change one and every figure on the page updates.
 
